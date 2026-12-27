@@ -15,6 +15,8 @@ github.com/coreos/go-oidc/v3 v3.22.0/go.mod h1:hXahH/nlbP1Mi2E5FvVsIQVa6ZM2UlLSD
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
+github.com/exaring/otelpgx v0.14.0 h1:Yo8zYRfGiB3oN1QK2frJ0GDzPxvwbvbEXEqr3rbaMvU=
+github.com/exaring/otelpgx v0.14.0/go.mod h1:3OojrUKhhy3lTbYIMBijP3YjMey/jo14eHAW5cXcUdk=
 github.com/go-jose/go-jose/v4 v4.1.8 h1:k38WifTutpGuqt6Imq9xW1OgCvnWFri0Nz7FnfiACM8=
 github.com/go-jose/go-jose/v4 v4.1.8/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
 github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
@@ -72,8 +74,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/tsutsumi389/nakamise-contracts v0.0.0-20261227084615-b49f6b523c43 h1:WMU00cdSVsciOxjxiDDyoHt+Og7G9Oiy/7ImrNXPQoc=
 github.com/tsutsumi389/nakamise-contracts v0.0.0-20261227084615-b49f6b523c43/go.mod h1:DqSqmUrIGIYY9atW7jg4fXw0zNe2ByqKs2dm97xfD7w=
-github.com/tsutsumi389/nakamise-service-kit v0.0.0-20261227061706-9a166a61283e h1:z6AadEcXPawKQeIHvd63wRuWlAzZpGdw05eYJDKBQfs=
-github.com/tsutsumi389/nakamise-service-kit v0.0.0-20261227061706-9a166a61283e/go.mod h1:GcKfPflUWyZwzMxw9QMfywHrOCPVZLcrQ7SIJcvfthw=
+github.com/tsutsumi389/nakamise-service-kit v0.0.0-20261227122112-33c15065ab0d h1:/L2n83rWH50JnpeRfQej37Ik39PSRzTaR9hIUrACnwg=
+github.com/tsutsumi389/nakamise-service-kit v0.0.0-20261227122112-33c15065ab0d/go.mod h1:QuW+BhoSwng7PMGGKjpAI2ulvsScmOPvGMsYee2hS5o=
 go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
 go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
 go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
