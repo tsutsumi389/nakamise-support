@@ -34,6 +34,22 @@ func (q *Queries) AddRating(ctx context.Context, arg AddRatingParams) (ProductRa
 	return i, err
 }
 
+const countRecentMessages = `-- name: CountRecentMessages :one
+SELECT count(*) FROM messages WHERE author = $1 AND sent_at > $2
+`
+
+type CountRecentMessagesParams struct {
+	Author string
+	SentAt time.Time
+}
+
+func (q *Queries) CountRecentMessages(ctx context.Context, arg CountRecentMessagesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countRecentMessages, arg.Author, arg.SentAt)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countRecentThreads = `-- name: CountRecentThreads :one
 SELECT count(*) FROM threads WHERE buyer = $1 AND created_at > $2
 `
