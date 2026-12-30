@@ -34,6 +34,9 @@ const (
 // maxThreadsPerDay は、1人が1日に始められる問い合わせの数。いたずらを防ぐ。
 const maxThreadsPerDay = 20
 
+// maxMessagesPerHour は、1人が1時間に送れる連絡の数。連絡のたびに相手へメールが届くので、嫌がらせを防ぐ。
+const maxMessagesPerHour = 60
+
 const maxBody = 2000
 
 func (h *Handler) StartThread(ctx context.Context, req *connect.Request[supportv1.StartThreadRequest]) (*connect.Response[supportv1.StartThreadResponse], error) {
@@ -287,10 +290,17 @@ func (h *Handler) postAndRecord(ctx context.Context, tx pgx.Tx, t *store.Thread,
 
 // post は連絡を加え、相手がまだ読んでいないことにする。同じ鍵の連絡は1回だけ加える。
 func (h *Handler) post(ctx context.Context, tx pgx.Tx, t *store.Thread, sender, body, key string) error {
-	id, now := uuid.NewV7().String(), time.Now()
-	n, err := store.New(tx).InsertMessage(ctx, store.InsertMessageParams{ID: id, ThreadID: t.ID, Sender: sender, Author: subject(ctx), Body: body, IdempotencyKey: key, SentAt: now})
+	id, now, q := uuid.NewV7().String(), time.Now(), store.New(tx)
+	n, err := q.InsertMessage(ctx, store.InsertMessageParams{ID: id, ThreadID: t.ID, Sender: sender, Author: subject(ctx), Body: body, IdempotencyKey: key, SentAt: now})
 	if err != nil || n == 0 {
 		return err
+	}
+	sent, err := q.CountRecentMessages(ctx, store.CountRecentMessagesParams{Author: subject(ctx), SentAt: now.Add(-time.Hour)})
+	if err != nil {
+		return err
+	}
+	if sent > maxMessagesPerHour && sender != staff {
+		return connect.NewError(connect.CodeResourceExhausted, errors.New("続けて送れる連絡の数を超えました。1時間ほど待ってから、もう一度お試しください"))
 	}
 	t.LastMessageID, t.LastMessageAt, t.LastSender = id, now, sender
 	for _, to := range []string{buyer, shop, staff} {

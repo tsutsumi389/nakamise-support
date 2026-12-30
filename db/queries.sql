@@ -27,6 +27,9 @@ WHERE id = $1 RETURNING *;
 INSERT INTO messages (id, thread_id, sender, author, body, idempotency_key, sent_at) VALUES ($1, $2, $3, $4, $5, $6, $7)
 ON CONFLICT (thread_id, author, idempotency_key) DO NOTHING;
 
+-- name: CountRecentMessages :one
+SELECT count(*) FROM messages WHERE author = $1 AND sent_at > $2;
+
 -- name: ListMessages :many
 SELECT * FROM messages WHERE thread_id = $1 ORDER BY id;
 

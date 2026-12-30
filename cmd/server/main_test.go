@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -225,6 +226,30 @@ func TestThread(t *testing.T) {
 	wantCode(t, "他の店舗の一覧", err, connect.CodePermissionDenied)
 	_, err = e.limited.ListThreads(t.Context(), connect.NewRequest(&supportv1.ListThreadsRequest{}))
 	wantCode(t, "役割のない運営の一覧", err, connect.CodePermissionDenied)
+}
+
+// 連絡のたびに相手へメールが届くので、送り続けられないようにする。
+func TestMessageLimit(t *testing.T) {
+	e := start(t)
+	th, err := e.ask(e.me, "k")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range 59 { // 始めたときの1件と合わせて60件
+		if err := e.send(e.me, th.GetId(), fmt.Sprint(i)); err != nil {
+			t.Fatal(i, err)
+		}
+	}
+	wantCode(t, "61件目", e.send(e.me, th.GetId(), "last"), connect.CodeResourceExhausted)
+	if n := e.events("ThreadMessagePosted"); n != 60 {
+		t.Fatalf("知らせが %d 件です", n)
+	}
+	if err := e.send(e.me, th.GetId(), "0"); err != nil {
+		t.Fatalf("送り直しが断られました: %v", err)
+	}
+	if err := e.send(e.shop, th.GetId(), "1"); err != nil {
+		t.Fatalf("相手も送れません: %v", err)
+	}
 }
 
 func TestStartThread(t *testing.T) {
